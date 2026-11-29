@@ -381,6 +381,11 @@ body:not(.daymode) #geoView .leaflet-tile-pane{filter:invert(1) hue-rotate(180de
 #ctx button,#moreMenu button,#geoPanel button,#about button,#help button,
 #theme button:not(.sw),#rainPanel button:not(.sw),#nodeColor button:not(.sw){border-color:transparent!important}
 #ctx button:hover,#moreMenu button:hover,#geoPanel button:hover,#theme button:not(.sw):hover,#rainPanel button:not(.sw):hover,#nodeColor button:not(.sw):hover{background:rgba(var(--rgb),.1)}
+/* moon phase: quiet, top-left under the toolbar, never in the way of taps */
+#moon{position:fixed;left:12px;z-index:3;display:flex;align-items:center;gap:7px;pointer-events:none;
+  color:var(--g-mid);opacity:.7;font-size:11.5px;letter-spacing:.04em;text-shadow:none}
+#moon svg{flex:none}
+body.orbitview #moon,body.tableview #moon,body.geoview #moon{display:none}
 </style>
 </head>
 <body>
@@ -497,6 +502,7 @@ body:not(.daymode) #geoView .leaflet-tile-pane{filter:invert(1) hue-rotate(180de
 <div id="geoView" aria-label="Places: located nodes on a world map"><div id="geoMap"></div>
   <div id="geoMsg"></div>
   <div id="geoEmpty"><span>No located nodes yet. Hold a node, tap Add location… and it shows up here.</span></div></div>
+<div id="moon" aria-hidden="true"></div>
 <div id="search" role="search">
   <div class="srow">
     <input id="q" type="search" placeholder="Search all nodes…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -572,7 +578,7 @@ body:not(.daymode) #geoView .leaflet-tile-pane{filter:invert(1) hue-rotate(180de
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
-const APP_VERSION = '7.7';
+const APP_VERSION = '7.8';
 document.querySelectorAll('.appver').forEach(e => e.textContent = APP_VERSION);
 const stage = $('#stage'), world = $('#world'), edgesSvg = $('#edges');
 const SQLJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/';
@@ -2947,6 +2953,29 @@ addEventListener('resize', () => { if (geoOn) layoutGeo(); });
 
 /* ask the browser to keep this app's stored data (fewer surprises on iPhone) */
 navigator.storage?.persist?.().catch(() => {});
+
+/* ---------- moon phase (top-left) ----------
+   Mean synodic month from a known new moon (6 Jan 2000, 18:14 UTC); accurate to well within a day.
+   Drawn as seen from the northern hemisphere (lit on the right while waxing). */
+function moonInfo(when = Date.now()) {
+  const SYN = 29.530588853, age = (((when - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN + SYN) % SYN;
+  const frac = age / SYN, lit = (1 - Math.cos(2 * Math.PI * frac)) / 2;
+  const names = [[1.84566, 'new moon'], [5.53699, 'waxing crescent'], [9.22831, 'first quarter'], [12.91963, 'waxing gibbous'],
+    [16.61096, 'full moon'], [20.30228, 'waning gibbous'], [23.99361, 'last quarter'], [27.68493, 'waning crescent'], [99, 'new moon']];
+  return { frac, lit, name: names.find(([a]) => age < a)[1] };
+}
+function moonSvg(frac, size = 18) {
+  const c = size / 2, r = c - 1.5, k = Math.cos(2 * Math.PI * frac), rx = Math.abs(k) * r, waxing = frac < 0.5;
+  const outer = waxing ? 1 : 0, term = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".45"/>` +
+    `<path d="M${c} ${c - r}A${r} ${r} 0 0 ${outer} ${c} ${c + r}A${rx} ${r} 0 0 ${term} ${c} ${c - r}Z" fill="currentColor"/></svg>`;
+}
+function showMoon() {
+  const m = moonInfo(), el = $('#moon');
+  el.innerHTML = moonSvg(m.frac) + `<span>${m.name} ${Math.round(m.lit * 100)}%</span>`;
+  el.style.top = $('#bar').getBoundingClientRect().bottom + 9 + 'px';
+}
+showMoon(); setInterval(showMoon, 30 * 60 * 1000); addEventListener('resize', showMoon);
 
 /* ---------- controls panel ---------- */
 function toggleAbout(force) {

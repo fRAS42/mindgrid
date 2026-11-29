@@ -4,15 +4,17 @@ A mind mapping app in a single HTML file, styled like a green-on-black hacker te
 
 **Open the app:** https://fras42.github.io/mindgrid/mindgrid.html
 
-**Current version:** 7.7
+**Current version:** 7.8
 
-![new in 7.7](https://img.shields.io/badge/new_in-7.7-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
+![new in 7.8](https://img.shields.io/badge/new_in-7.8-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
 
 No install, no account, no server. Everything runs in your browser.
 
 ---
 
 ## Features
+
+- $\color{#00FF41}\textsf{Today's moon phase, quietly in the top-left corner of the map}$ ![new in 7.8](https://img.shields.io/badge/new_in-7.8-00ff41?labelColor=000000)
 
 - Branches nobody touched for 2–3 weeks fade, so you see at a glance what is active
 
@@ -203,6 +205,10 @@ A branch where nothing was updated for a while fades back, so the parts of your 
 - Central nodes never fade. The selected node and search matches are always shown in full, and on a computer so is the node under your mouse.
 - Lines fade with their branch, and so do planets and moons in orbit view.
 - Switch it off in colors: Fade branches untouched for 2–3 weeks. The setting is saved with the map.
+
+### Moon phase
+
+$\color{#00FF41}\textsf{The top-left corner of the map shows today's moon: a small drawing of its phase and a label such as waning gibbous 76%. It is dim on purpose, taps pass straight through it to the map, it updates by itself, and it hides in orbit, table and places views. The phase is calculated in the app (no internet needed) and is drawn as seen from the northern hemisphere.}$
 
 ### Priority
 
@@ -429,7 +435,8 @@ The matrix-green highlight is not stored on the node itself. The app picks the n
 
 | Version | Changes |
 |---|---|
-| $\color{#00FF41}\textsf{7.7}$ | $\color{#00FF41}\textsf{No borders on the buttons in the Places marker popup either}$ |
+| $\color{#00FF41}\textsf{7.8}$ | $\color{#00FF41}\textsf{Moon phase in the top-left corner of the map}$ |
+| 7.7 | No borders on the buttons in the Places marker popup either |
 | 7.6 | Cleaner popups: no borders on the buttons in the hold menu, the ⋯ menu and the panels (color swatches keep theirs) |
 | 7.5 | Branches untouched for 2–3 weeks fade (map and orbit), with a switch in colors |
 | 7.4 | Cleaner hold menu: no borders around the task, waiting and done checkboxes |
