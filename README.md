@@ -4,9 +4,9 @@ A mind mapping app in a single HTML file, styled like a green-on-black hacker te
 
 **Open the app:** https://fras42.github.io/mindgrid/mindgrid.html
 
-**Current version:** 7.9
+**Current version:** 7.10
 
-![new in 7.9](https://img.shields.io/badge/new_in-7.9-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
+![new in 7.10](https://img.shields.io/badge/new_in-7.10-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
 
 No install, no account, no server. Everything runs in your browser.
 
@@ -14,8 +14,9 @@ No install, no account, no server. Everything runs in your browser.
 
 ## Features
 
-- $\color{#00FF41}\textsf{Places map shows where you are: a glowing blue dot, and a ◎ button to fly there}$ ![new in 7.9](https://img.shields.io/badge/new_in-7.9-00ff41?labelColor=000000)
-- $\color{#00FF41}\textsf{The hold menu shows everything in one list, no More… to tap}$ ![new in 7.9](https://img.shields.io/badge/new_in-7.9-00ff41?labelColor=000000)
+- $\color{#00FF41}\textsf{Its own app icon: a glowing green mind map on black, for the Home Screen and browser tabs}$ ![new in 7.10](https://img.shields.io/badge/new_in-7.10-00ff41?labelColor=000000)
+- Places map shows where you are: a glowing blue dot, and a ◎ button to fly there
+- The hold menu shows everything in one list, no More… to tap
 - Today's moon phase, quietly in the top-left corner of the map
 
 - Branches nobody touched for 2–3 weeks fade, so you see at a glance what is active
@@ -112,7 +113,7 @@ The app needs an internet connection when it starts, to load the SQLite engine (
 | Tap ? (bottom right) | Show all controls; tap ✕ or the map to close |
 | Tap the orbit button (bottom right, next to the magnifier) | Switch between the map and the orbit view |
 | Tap the pin button (dock) | Places: every located node on a world map |
-| $\color{#00FF41}\textsf{Tap ◎ in Places}$ | $\color{#00FF41}\textsf{Fly to where you are now}$ |
+| Tap ◎ in Places | Fly to where you are now |
 | Tap the table button (bottom right, next to the magnifier) | Switch to the table view; tap it again to go back to the map |
 | Tap the sun / moon button (bottom right) | Switch between the night and day theme |
 | Tap the magnifier (bottom right or toolbar) | Open search |
@@ -179,7 +180,7 @@ Hold a node and tap Add location… to pin it to a place:
 
 Tap the pin button in the dock to open Places: a world map (Leaflet with OpenStreetMap tiles, shown inverted to a dark map at night and normal by day) showing every located node as a glowing marker in its color. Tap a marker for its details and jump to it on the mind map, in orbit view, or in your Maps app. The map loads the first time you open Places and needs an internet connection.
 
-$\color{#00FF41}\textsf{Your own location shows as a glowing blue dot with a light circle for how accurate it is. Safari asks once for permission. The ◎ button under + and − flies the map to you; if no node has a location yet, the map starts where you are. Your location is only followed while Places is open, it is never saved in the map file, and when you close Places the dot turns grey. If you said no, ◎ is dimmed; you can allow it again in Settings › Privacy › Location Services › Safari Websites.}$
+Your own location shows as a glowing blue dot with a light circle for how accurate it is. Safari asks once for permission. The ◎ button under + and − flies the map to you; if no node has a location yet, the map starts where you are. Your location is only followed while Places is open, it is never saved in the map file, and when you close Places the dot turns grey. If you said no, ◎ is dimmed; you can allow it again in Settings › Privacy › Location Services › Safari Websites.
 
 A geotagged node shows a small pin on its bottom-left corner on the map and on its planet in orbit view, a 📍 line in the table, a 📍 pill in orbit view, and its place name in the node menu. Changing a location counts as an update and can be undone.
 
@@ -288,7 +289,7 @@ Tap the table button in the bottom-right corner, next to the magnifier, to see y
 
 ### Node menu (hold a node or right-click)
 
-$\color{#00FF41}\textsf{The menu shows everything in one list. First the everyday actions: Edit text, Add child node, Priority, Due date, Change color, Location and links in the node. Then Zoom to node, Text size, Fold, Tidy children, Focus, Connect, Disconnect and the task switch, and at the bottom Delete, waiting and done. On a short screen you scroll the menu.}$
+The menu shows everything in one list. First the everyday actions: Edit text, Add child node, Priority, Due date, Change color, Location and links in the node. Then Zoom to node, Text size, Fold, Tidy children, Focus, Connect, Disconnect and the task switch, and at the bottom Delete, waiting and done. On a short screen you scroll the menu.
 
 The menu fades in, and shrinks away toward your finger when it closes. The top of the menu shows when the node was created and last updated. The menu opens a little up and to the left of your finger and always stays fully on screen.
 
@@ -411,6 +412,7 @@ The matrix-green highlight is not stored on the node itself. The app picks the n
 ## Using it on iPhone or iPad
 
 - Open the app link in **Safari**. Then tap **Share → Add to Home Screen** to get an app icon.
+- $\color{#00FF41}\textsf{The icon (a glowing green mind map on black) is built into mindgrid.html, so the app stays one file. iOS rounds the corners itself. If you added MINDGRID to your Home Screen before 7.10, delete that icon and add it again to get the new one.}$
 - Use the toolbar buttons and the hold menu in place of keyboard shortcuts.
 - Double-tap a node to edit, triple-tap to add a child, hold for the menu.
 - Pinch to zoom, drag with one finger to pan.
@@ -440,7 +442,8 @@ The matrix-green highlight is not stored on the node itself. The app picks the n
 
 | Version | Changes |
 |---|---|
-| $\color{#00FF41}\textsf{7.9}$ | $\color{#00FF41}\textsf{Hold menu shows everything in one list (no More…); Places map shows your current location with a ◎ button}$ |
+| $\color{#00FF41}\textsf{7.10}$ | $\color{#00FF41}\textsf{App icon for the Home Screen and browser tabs (built into the file)}$ |
+| 7.9 | Hold menu shows everything in one list (no More…); Places map shows your current location with a ◎ button |
 | 7.8 | Moon phase in the top-left corner of the map |
 | 7.7 | No borders on the buttons in the Places marker popup either |
 | 7.6 | Cleaner popups: no borders on the buttons in the hold menu, the ⋯ menu and the panels (color swatches keep theirs) |
