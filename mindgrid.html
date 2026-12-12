@@ -39,9 +39,6 @@ html,body{margin:0;height:100%;width:100%;max-width:100vw;overscroll-behavior:no
 #ctx hr{border:0;border-top:1px solid var(--g-dim);margin:3px 0}
 #ctx .botrow{display:flex;align-items:center;gap:6px}
 #ctx .botrow button{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.morebtn{display:block;width:100%;text-align:left;padding:10px 12px;font-size:14px;color:var(--g-mid)!important}
-#ctx .moreitems{border-top:1px dashed var(--g-dim);border-bottom:1px dashed var(--g-dim);margin:2px 0;background:rgba(var(--rgb),.04)}
-#ctx .moreitems[hidden]{display:none}
 #ctx .taskrow{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;font-size:15px}
 #ctx .taskrow span{flex:1;color:var(--g-mid);white-space:nowrap}
 #ctx.notask .mdone,#ctx.notask .mwait{display:none}
@@ -343,11 +340,20 @@ body.geoview #stage,body.geoview #mini,body.geoview #orbitCv,body.geoview #otrai
   color:var(--g-mid);font-size:15px;line-height:1.6;pointer-events:none}
 #geoEmpty span{background:var(--panel);border:1px solid var(--g-dim);padding:14px 18px;max-width:320px}
 #geoMsg{background:var(--bg);pointer-events:auto}
+#geoEmpty{align-items:flex-end;padding-bottom:44px}   /* low on the map, so the center (and your own dot) stays free */
 .gm-pin{position:absolute;left:-8px;top:-8px;display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
 .gm-pin i{width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--c),0 0 14px var(--c);flex:none}
 .gm-pin span{font:12px 'Share Tech Mono',ui-monospace,monospace;background:var(--panel);color:var(--c);border:1px solid var(--c);padding:2px 6px}
 .gm-pin.done span{text-decoration:line-through;opacity:.6}
 .gm-pin.sel i{box-shadow:0 0 0 3px var(--g-hi),0 0 18px var(--c)}
+.me-dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#2f9bff;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 14px #2f9bff;pointer-events:none}
+.me-dot::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid #2f9bff;animation:mePulse 2s ease-out infinite}
+@keyframes mePulse{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.me-dot::after{animation:none;opacity:0}}
+.me-stale .me-dot{background:#8aa;box-shadow:0 0 0 1px rgba(0,0,0,.35)}.me-stale .me-dot::after{display:none}
+.leaflet-bar a.locbtn{font-size:19px;line-height:30px;cursor:pointer;text-decoration:none}
+#geoView .leaflet-bar a.locbtn.on{color:#2f9bff}
+.leaflet-bar a.locbtn.err{opacity:.45}
 .gm-pop .leaflet-popup-content-wrapper{background:var(--panel);color:var(--g);border:1px solid var(--g-mid);border-radius:0;box-shadow:var(--glow)}
 .gm-pop .leaflet-popup-tip{background:var(--panel);border:1px solid var(--g-mid)}
 .gm-pop .leaflet-popup-content{margin:12px 14px;font:13.5px 'Share Tech Mono',ui-monospace,monospace;line-height:1.5}
@@ -360,7 +366,8 @@ body.geoview #stage,body.geoview #mini,body.geoview #orbitCv,body.geoview #otrai
 .gp-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .gp-a button{font:inherit;font-size:13px;color:var(--g);background:none;border:0;padding:6px 9px;cursor:pointer}
 .gp-a button:hover{background:rgba(var(--rgb),.12)}
-#geoView .leaflet-control-zoom a{background:var(--panel);color:var(--g);border-color:var(--g-dim)}
+#geoView .leaflet-control-zoom a,#geoView .leaflet-bar a.locbtn{background:var(--panel);color:var(--g);border-color:var(--g-dim)}
+#geoView .leaflet-bar:has(.locbtn){border-color:var(--g-dim)}
 #geoView .leaflet-control-attribution{background:rgba(0,0,0,.55);color:#9a9a9a;font-size:10.5px}
 #geoView .leaflet-control-attribution a{color:#cfcfcf}
 #geoView .leaflet-container{background:var(--bg)}
@@ -427,7 +434,7 @@ body.orbitview #moon,body.tableview #moon,body.geoview #moon{display:none}
     <tr><td>Matrix-green dot</td><td>The newest leaf node (no children) in the whole map</td></tr>
     <tr><td>Triple-tap node</td><td>Add a child node</td></tr>
     <tr><td>⋯ (toolbar)</td><td>Everything else: new map, save as, node and layout tools, colors, rain, about</td></tr>
-    <tr><td>More… (hold menu)</td><td>Zoom to node, text size, fold, tidy, focus, connect, task</td></tr>
+    <tr><td>Hold menu</td><td>Everything in one list: edit, child, priority, due, color, location, zoom, text size, fold, tidy, focus, connect, task</td></tr>
     <tr><td>Hold node / right-click</td><td>Menu: color, text size, priority A–C, due date (leaf nodes), done, delete, connect, more</td></tr>
     <tr><td>Location (hold menu)</td><td>Pin a node to a place: your current location, coordinates or a maps link</td></tr>
     <tr><td>Links in nodes</td><td>Tap a web address to open it; the hold menu lists them too</td></tr>
@@ -458,6 +465,7 @@ body.orbitview #moon,body.tableview #moon,body.geoview #moon{display:none}
     <tr><td>Ctrl+F or /</td><td>Search the text of all nodes</td></tr>
     <tr><td>Orbit button (bottom right)</td><td>Switch between the map and the orbit view: tap a node to travel into it</td></tr>
     <tr><td>Pin button (dock)</td><td>Places: every node with a location on a world map</td></tr>
+    <tr><td>◎ (Places map)</td><td>Fly to where you are now (the glowing dot)</td></tr>
     <tr><td>Table button (bottom right)</td><td>Switch between the map and a table of the leaf nodes that are not done yet; “show done” at the bottom lists the done ones too</td></tr>
     <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo</td></tr>
     <tr><td>Ctrl+S / Ctrl+Shift+S</td><td>Save / save as</td></tr>
@@ -578,7 +586,7 @@ body.orbitview #moon,body.tableview #moon,body.geoview #moon{display:none}
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
-const APP_VERSION = '7.8';
+const APP_VERSION = '7.9';
 document.querySelectorAll('.appver').forEach(e => e.textContent = APP_VERSION);
 const stage = $('#stage'), world = $('#world'), edgesSvg = $('#edges');
 const SQLJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/';
@@ -1501,21 +1509,20 @@ function openMenu(id, x, y) {
   select(id); ctxId = id;
   const hasParent = n.parent != null && nodes.has(n.parent);
   const kids = children(id).length, count = 1 + descendants(id).length;
-  // what you need most is shown first; the rest waits under "More…"
+  // one full list: what you need most first, then layout and connections
   const tidyList = list => list.filter(Boolean)
     .filter(it => !orbitOn || !['fs', 'fold', 'tidybranch', 'focus', 'unfoldall', 'exitfocus', 'link'].includes(Array.isArray(it) ? it[0] : it))
     .map(it => orbitOn && Array.isArray(it) && it[0] === 'zoom' ? ['zoom', 'Go inside'] : it)
     .filter((it, i, arr) => !(it === '-' && (i === 0 || arr[i - 1] === '-' || i === arr.length - 1)));
-  const main = tidyList([
+  const items = tidyList([
     ['edit', 'Edit text'],
     ['child', 'Add child node'],
     'cat',
     kids && !n.due ? null : 'due',
     ['color', 'Change color…'],
     ['geo', n.lat != null ? `📍 ${short(n.place || fmtCoords(n), 22)}` : 'Add location…'],
-    ...findLinks(n.text).slice(0, 3).map((l, i) => ['link' + i, `🔗 ${escapeHtml(l.label)}`])
-  ]);
-  const more = tidyList([
+    ...findLinks(n.text).slice(0, 3).map((l, i) => ['link' + i, `🔗 ${escapeHtml(l.label)}`]),
+    '-',
     ['zoom', 'Zoom to node'],
     'fs',
     kids ? ['fold', n.collapsed ? 'Unfold branch' : 'Fold branch'] : null,
@@ -1532,9 +1539,7 @@ function openMenu(id, x, y) {
   const delLabel = count > 1 ? `Delete node + ${count - 1} below` : 'Delete node';
   const cr = fmtTime(n.created), up = fmtTime(n.updated);
   ctx.innerHTML = `<div class="ttl">${escapeHtml(short(n.text))}` +
-    (cr ? `<small>created ${cr}</small>` : '') + (up ? `<small>updated ${up}</small>` : '') + `</div>` + main.map(menuItem).join('') +
-    `<button class="morebtn" data-more aria-expanded="${ctxMoreOpen}">${ctxMoreOpen ? 'Less ▴' : 'More… ▾'}</button>` +
-    `<div class="moreitems"${ctxMoreOpen ? '' : ' hidden'}>${more.map(menuItem).join('')}</div>` + menuItem('bottom');
+    (cr ? `<small>created ${cr}</small>` : '') + (up ? `<small>updated ${up}</small>` : '') + `</div>` + items.map(menuItem).join('') + menuItem('bottom');
   function menuItem(it) { return it === '-' ? '<hr>' : it === 'fs' ?
     `<div class="fsrow"><span>Text size</span><button data-fs="-1" title="Smaller" aria-label="Smaller text">A−</button>` +
     `<span class="fsval">${fontSizeOf(n)}</span><button data-fs="1" title="Bigger" aria-label="Bigger text">A+</button>` +
@@ -1562,7 +1567,7 @@ function openMenu(id, x, y) {
   ctxAt = [x, y]; placeMenu();
   navigator.vibrate?.(12);
 }
-let ctxMoreOpen = false, ctxAt = [0, 0];     // the More… part stays open next time if you left it open
+let ctxAt = [0, 0];
 function placeMenu() {
   const [x, y] = ctxAt;
   // measure without the opening animation's scale, then place it 50px left / 50px up of the finger
@@ -1611,12 +1616,6 @@ ctx.addEventListener('change', e => {
 });
 ctx.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.more != null) {                     // open or close the More… part, menu stays open
-    ctxMoreOpen = !ctxMoreOpen;
-    ctx.querySelector('.moreitems').hidden = !ctxMoreOpen;
-    b.textContent = ctxMoreOpen ? 'Less ▴' : 'More… ▾'; b.setAttribute('aria-expanded', ctxMoreOpen);
-    placeMenu(); return;
-  }
   if (b.dataset.fs != null) { changeFontSize(ctxId, +b.dataset.fs); return; }   // menu stays open
   if (b.dataset.cat != null) { const n = nodes.get(ctxId); setCat(ctxId, b.dataset.cat && n && n.cat === b.dataset.cat ? null : b.dataset.cat); return; }
   if (b.dataset.duecal != null) { const n = nodes.get(ctxId); closeMenu(); exportCalendar(n ? [n] : []); return; }
@@ -2892,6 +2891,55 @@ function renderGeo(fit) {
     else Lmap.fitBounds(L.latLngBounds(pts.map(n => [n.lat, n.lon])), { maxZoom: 15, paddingTopLeft: [40, 50], paddingBottomRight: [170, 50] });   // room for the labels
   }
 }
+/* you are here: tracked only while Places is open */
+let geoWatch = null, Lme = null, LmeAcc = null, LmeAt = null, LflyToMe = false, LlocBtn = null;
+function startLocate() {
+  if (geoWatch != null) return;
+  if (!navigator.geolocation) { LlocBtn?.classList.add('err'); return; }
+  geoWatch = navigator.geolocation.watchPosition(showMe, locError, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+}
+function stopLocate() {
+  if (geoWatch != null) navigator.geolocation.clearWatch(geoWatch);
+  geoWatch = null; LlocBtn?.classList.remove('on');
+  Lme?.getElement()?.classList.add('me-stale');           // the last spot stays, greyed, until the next fix
+}
+function showMe(p) {
+  if (!Lmap || !geoOn) return;
+  const ll = [p.coords.latitude, p.coords.longitude], acc = Math.min(p.coords.accuracy || 0, 50000);
+  LmeAt = ll;
+  if (!Lme) {
+    LmeAcc = L.circle(ll, { radius: acc, color: '#2f9bff', weight: 1, opacity: .5, fillColor: '#2f9bff', fillOpacity: .1, interactive: false }).addTo(Lmap);
+    Lme = L.marker(ll, { icon: L.divIcon({ className: 'me', iconSize: [0, 0], iconAnchor: [0, 0], html: '<div class="me-dot"></div>' }),
+      interactive: false, keyboard: false, zIndexOffset: -500, title: 'You are here' }).addTo(Lmap);
+  } else { Lme.setLatLng(ll); LmeAcc.setLatLng(ll).setRadius(acc); }
+  Lme.getElement()?.classList.remove('me-stale');
+  LlocBtn?.classList.add('on'); LlocBtn?.classList.remove('err');
+  if (LflyToMe) { LflyToMe = false; Lmap.flyTo(ll, Math.max(Lmap.getZoom(), 15), { duration: .8 }); }
+}
+function locError(e) {
+  LlocBtn?.classList.remove('on');
+  if (e.code === 1) {                                     // denied: stop asking, explain once
+    stopLocate(); LlocBtn?.classList.add('err');
+    if (LflyToMe) log('Location is turned off for this page. On iPhone: Settings › Privacy › Location Services › Safari Websites');
+    LflyToMe = false;
+  } else if (LflyToMe) log('Your location is not available right now');
+}
+function addLocateControl() {
+  const C = L.Control.extend({ options: { position: 'topleft' }, onAdd() {
+    const d = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+    const a = L.DomUtil.create('a', 'locbtn', d);
+    a.href = '#'; a.title = 'Show where I am'; a.setAttribute('role', 'button'); a.setAttribute('aria-label', 'Show where I am'); a.textContent = '◎';
+    L.DomEvent.disableClickPropagation(d);
+    L.DomEvent.on(a, 'click', e => {
+      L.DomEvent.preventDefault(e);
+      if (LmeAt && geoWatch != null) { Lmap.flyTo(LmeAt, Math.max(Lmap.getZoom(), 15), { duration: .8 }); return; }
+      LflyToMe = true;
+      if (geoWatch == null) { a.classList.remove('err'); startLocate(); }
+    });
+    LlocBtn = a; return d;
+  } });
+  new C().addTo(Lmap);
+}
 function scheduleGeo() { if (geoOn && Lmap) { clearTimeout(geoTimer2); geoTimer2 = setTimeout(() => renderGeo(false), 120); } }
 async function toggleGeo(force) {
   const on = force ?? !geoOn;
@@ -2906,7 +2954,7 @@ async function toggleGeo(force) {
   document.body.classList.toggle('geoview', on);
   const b = $('#geoBtn'); b.classList.toggle('on', on);
   b.title = on ? 'Back to the mind map' : 'Places: your located nodes on a world map'; b.setAttribute('aria-label', b.title);
-  if (!on) { if (orbitOn) scheduleOrbit(); else scheduleMini(); return; }
+  if (!on) { stopLocate(); if (orbitOn) scheduleOrbit(); else scheduleMini(); return; }
   layoutGeo();
   $('#geoMsg').textContent = 'Loading the world map…'; $('#geoMsg').style.display = 'flex';
   try { await loadLeaflet(); }
@@ -2916,8 +2964,11 @@ async function toggleGeo(force) {
   if (!Lmap) {
     Lmap = L.map('geoMap', { worldCopyJump: true, zoomControl: true, attributionControl: true });
     Llayer = L.layerGroup().addTo(Lmap);
+    addLocateControl();
   }
   setTiles();
+  if (![...nodes.values()].some(n => n.lat != null)) LflyToMe = true;   // nothing located yet: start where you are
+  startLocate();
   setTimeout(() => { Lmap.invalidateSize(); renderGeo(true); }, 0);
 }
 $('#geoBtn').innerHTML = GLOBE_ICON;
