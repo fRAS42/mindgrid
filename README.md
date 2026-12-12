@@ -4,9 +4,9 @@ A mind mapping app in a single HTML file, styled like a green-on-black hacker te
 
 **Open the app:** https://fras42.github.io/mindgrid/mindgrid.html
 
-**Current version:** 7.10
+**Current version:** 7.11
 
-![new in 7.10](https://img.shields.io/badge/new_in-7.10-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
+![new in 7.11](https://img.shields.io/badge/new_in-7.11-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
 
 No install, no account, no server. Everything runs in your browser.
 
@@ -14,7 +14,8 @@ No install, no account, no server. Everything runs in your browser.
 
 ## Features
 
-- $\color{#00FF41}\textsf{Its own app icon: a glowing green mind map on black, for the Home Screen and browser tabs}$ ![new in 7.10](https://img.shields.io/badge/new_in-7.10-00ff41?labelColor=000000)
+- $\color{#00FF41}\textsf{Tomorrow's weather, quietly in the top-right corner of the map}$ ![new in 7.11](https://img.shields.io/badge/new_in-7.11-00ff41?labelColor=000000)
+- Its own app icon: a glowing green mind map on black, for the Home Screen and browser tabs
 - Places map shows where you are: a glowing blue dot, and a ◎ button to fly there
 - The hold menu shows everything in one list, no More… to tap
 - Today's moon phase, quietly in the top-left corner of the map
@@ -211,6 +212,16 @@ A branch where nothing was updated for a while fades back, so the parts of your 
 - Central nodes never fade. The selected node and search matches are always shown in full, and on a computer so is the node under your mouse.
 - Lines fade with their branch, and so do planets and moons in orbit view.
 - Switch it off in colors: Fade branches untouched for 2–3 weeks. The setting is saved with the map.
+
+### Weather for tomorrow
+
+$\color{#00FF41}\textsf{The top-right corner of the map shows tomorrow's forecast: a small weather drawing, the high and low temperature and the chance of rain, for example tomorrow 8° / 1° · 40\% rain. On a phone it is shorter: tmrw 8°/1° · 40\%. Like the moon it is dim, taps pass through it, and it hides in orbit, table and places views.}$
+
+- $\color{#00FF41}\textsf{Where: your current location. Safari asks for permission the first time. The position is reused for 6 hours, and the forecast is refreshed every hour.}$
+- $\color{#00FF41}\textsf{If you say no, it uses the newest node that has a location. With neither, nothing is shown.}$
+- $\color{#00FF41}\textsf{°C, or °F when your iPhone or browser is set to US English.}$
+- $\color{#00FF41}\textsf{Privacy: only your position rounded to about 1 km is sent to Open-Meteo (free, no account). It is kept in this browser only, never in your map file. Switch it off in colors: Weather for tomorrow.}$
+- $\color{#00FF41}\textsf{Needs an internet connection; offline it keeps showing the last forecast while that is still for tomorrow.}$
 
 ### Moon phase
 
@@ -412,7 +423,7 @@ The matrix-green highlight is not stored on the node itself. The app picks the n
 ## Using it on iPhone or iPad
 
 - Open the app link in **Safari**. Then tap **Share → Add to Home Screen** to get an app icon.
-- $\color{#00FF41}\textsf{The icon (a glowing green mind map on black) is built into mindgrid.html, so the app stays one file. iOS rounds the corners itself. If you added MINDGRID to your Home Screen before 7.10, delete that icon and add it again to get the new one.}$
+- The icon (a glowing green mind map on black) is built into mindgrid.html, so the app stays one file. iOS rounds the corners itself. If you added MINDGRID to your Home Screen before 7.10, delete that icon and add it again to get the new one.
 - Use the toolbar buttons and the hold menu in place of keyboard shortcuts.
 - Double-tap a node to edit, triple-tap to add a child, hold for the menu.
 - Pinch to zoom, drag with one finger to pan.
@@ -442,7 +453,8 @@ The matrix-green highlight is not stored on the node itself. The app picks the n
 
 | Version | Changes |
 |---|---|
-| $\color{#00FF41}\textsf{7.10}$ | $\color{#00FF41}\textsf{App icon for the Home Screen and browser tabs (built into the file)}$ |
+| $\color{#00FF41}\textsf{7.11}$ | $\color{#00FF41}\textsf{Tomorrow's weather in the top-right corner (Open-Meteo); Places map starts at your location without an error when no node has one}$ |
+| 7.10 | App icon for the Home Screen and browser tabs (built into the file) |
 | 7.9 | Hold menu shows everything in one list (no More…); Places map shows your current location with a ◎ button |
 | 7.8 | Moon phase in the top-left corner of the map |
 | 7.7 | No borders on the buttons in the Places marker popup either |
@@ -526,6 +538,7 @@ Speed on big maps (6.8):
 
 
 - Leaflet 1.9.4 (loaded on demand) with OpenStreetMap map tiles for the Places view
+- $\color{#00FF41}\textsf{Weather data by Open-Meteo.com (CC BY 4.0)}$: [open-meteo.com](https://open-meteo.com/)
 
 - One self-contained HTML file with plain JavaScript and no build step
 - [sql.js](https://github.com/sql-js/sql.js) (SQLite compiled to WebAssembly) for the database
