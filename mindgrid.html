@@ -349,7 +349,8 @@ body.geoview #stage,body.geoview #mini,body.geoview #orbitCv,body.geoview #otrai
 .gm-pin span{font:12px 'Share Tech Mono',ui-monospace,monospace;background:var(--panel);color:var(--c);border:1px solid var(--c);padding:2px 6px}
 .gm-pin.done span{text-decoration:line-through;opacity:.6}
 .gm-pin.sel i{box-shadow:0 0 0 3px var(--g-hi),0 0 18px var(--c)}
-.me-dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#2f9bff;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 14px #2f9bff;pointer-events:none}
+.me-hit{position:absolute;left:-22px;top:-22px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+.me-dot{position:relative;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#2f9bff;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 14px #2f9bff;pointer-events:none}
 .me-dot::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid #2f9bff;animation:mePulse 2s ease-out infinite}
 @keyframes mePulse{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion: reduce){.me-dot::after{animation:none;opacity:0}}
@@ -395,6 +396,7 @@ body:not(.daymode) #geoView .leaflet-tile-pane{filter:invert(1) hue-rotate(180de
 #moon{position:fixed;left:12px;z-index:3;display:flex;align-items:center;gap:7px;pointer-events:none;
   color:var(--g-mid);opacity:.7;font-size:11.5px;letter-spacing:.04em;text-shadow:none}
 #moon svg{flex:none}
+#moon[hidden]{display:none}
 body.orbitview #moon,body.tableview #moon,body.geoview #moon{display:none}
 /* tomorrow's weather: the moon's twin, top-right */
 #wx{position:fixed;right:12px;z-index:3;display:none;align-items:center;gap:7px;pointer-events:none;
@@ -429,6 +431,7 @@ body.orbitview #wx,body.tableview #wx,body.geoview #wx{display:none}
   <div class="mgroup"><span>node</span><button data-act="sibling" title="Add sibling (Enter)">+ sibling</button><button data-act="edit" title="Edit text (F2)">edit</button><button data-act="fold" title="Fold / unfold branch (C)">fold</button><button data-act="delete" title="Delete branch (Del)">delete</button><button data-act="narrower" title="Make node narrower ([)">narrower</button><button data-act="wider" title="Make node wider (])">wider</button></div>
   <div class="mgroup"><span>layout &amp; view</span><button data-act="tidy" title="Auto-arrange (T)">tidy</button><button data-act="focus" title="Zoom into selected node and its branch (Z)">zoom to node</button><button data-act="zoomin" title="Zoom in (+)">zoom +</button><button data-act="zoomout" title="Zoom out (−)">zoom −</button><button data-act="radar" id="radarBtn" class="on" title="Show / hide minimap (M)">radar</button></div>
   <div class="mgroup"><span>look</span><button data-act="mode" id="modeBtn" title="Switch between night and day theme">☀ day</button><button data-act="theme" title="Change interface colors">colors</button><button data-act="rain" id="rainBtn" class="on" title="Toggle digital rain">rain</button><button data-act="raincolor" id="rainColorBtn" title="Change the color of the rain">rain color<i class="chip" id="rainChip"></i></button></div>
+  <div class="mgroup"><span>moon &amp; weather</span><button data-act="moon" id="moonBtn" class="on" title="Show the moon phase in the top-left corner">moon</button><button data-act="wx" id="wxBtn" class="on" title="Show tomorrow's weather in the top-right corner">weather</button><button data-act="temp" id="tempBtn" title="Switch the weather between Celsius and Fahrenheit">°C</button></div>
   <div class="mgroup"><button data-act="about" title="About MINDGRID">about MINDGRID</button></div>
 </div>
 
@@ -445,7 +448,7 @@ body.orbitview #wx,body.tableview #wx,body.geoview #wx{display:none}
     <tr><td>Dot on a node’s left</td><td>Newest child of its parent, if it has no children (in the node’s color)</td></tr>
     <tr><td>Matrix-green dot</td><td>The newest leaf node (no children) in the whole map</td></tr>
     <tr><td>Triple-tap node</td><td>Add a child node</td></tr>
-    <tr><td>⋯ (toolbar)</td><td>Everything else: new map, save as, node and layout tools, colors, rain, about</td></tr>
+    <tr><td>⋯ (toolbar)</td><td>Everything else: new map, save as, node and layout tools, colors, rain, moon and weather on/off, °C / °F, about</td></tr>
     <tr><td>Hold menu</td><td>Everything in one list: edit, child, priority, due, color, location, zoom, text size, fold, tidy, focus, connect, task</td></tr>
     <tr><td>Hold node / right-click</td><td>Menu: color, text size, priority A–C, due date (leaf nodes), done, delete, connect, more</td></tr>
     <tr><td>Location (hold menu)</td><td>Pin a node to a place: your current location, coordinates or a maps link</td></tr>
@@ -478,6 +481,7 @@ body.orbitview #wx,body.tableview #wx,body.geoview #wx{display:none}
     <tr><td>Orbit button (bottom right)</td><td>Switch between the map and the orbit view: tap a node to travel into it</td></tr>
     <tr><td>Pin button (dock)</td><td>Places: every node with a location on a world map</td></tr>
     <tr><td>◎ (Places map)</td><td>Fly to where you are now (the glowing dot)</td></tr>
+    <tr><td>Tap or hold the blue dot</td><td>Share your location, or add it as a place node (under the selected node)</td></tr>
     <tr><td>Table button (bottom right)</td><td>Switch between the map and a table of the leaf nodes that are not done yet; “show done” at the bottom lists the done ones too</td></tr>
     <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo</td></tr>
     <tr><td>Ctrl+S / Ctrl+Shift+S</td><td>Save / save as</td></tr>
@@ -600,7 +604,7 @@ body.orbitview #wx,body.tableview #wx,body.geoview #wx{display:none}
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
-const APP_VERSION = '7.11';
+const APP_VERSION = '7.13';
 document.querySelectorAll('.appver').forEach(e => e.textContent = APP_VERSION);
 const stage = $('#stage'), world = $('#world'), edgesSvg = $('#edges');
 const SQLJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/';
@@ -2889,16 +2893,19 @@ function geoPopup(n) {
 }
 function renderGeo(fit) {
   if (!geoOn || !Lmap) return;
-  Llayer.clearLayers();
+  const keepOpen = [...Lmarkers].find(([, m]) => m.isPopupOpen())?.[0] ?? geoOpenNext;   // a redraw keeps an open marker popup open
+  geoOpenNext = null;
+  Llayer.clearLayers(); Lmarkers.clear();
   const pts = [...nodes.values()].filter(n => n.lat != null);
   $('#geoEmpty').style.display = pts.length ? 'none' : 'flex';
   for (const n of pts) {
     const ec = effColor(n), col = ec ? shades(ec).g : theme.g;
     const icon = L.divIcon({ className: 'gm', iconSize: [0, 0], iconAnchor: [0, 0],
       html: `<div class="gm-pin${isDone(n) ? ' done' : ''}${n.id === selectedId ? ' sel' : ''}" style="--c:${col}"><i></i><span>${escapeHtml(short(n.text.split('\n')[0] || '…', 24))}</span></div>` });
-    L.marker([n.lat, n.lon], { icon, title: n.place || fmtCoords(n), riseOnHover: true }).addTo(Llayer)
-      .bindPopup(geoPopup(n), { className: 'gm-pop', maxWidth: 270, autoPanPadding: [30, 30] });
+    Lmarkers.set(n.id, L.marker([n.lat, n.lon], { icon, title: n.place || fmtCoords(n), riseOnHover: true }).addTo(Llayer)
+      .bindPopup(geoPopup(n), { className: 'gm-pop', maxWidth: 270, autoPanPadding: [30, 30] }));
   }
+  if (keepOpen != null) Lmarkers.get(keepOpen)?.openPopup();
   if (fit) {
     if (!pts.length) Lmap.setView(LmeAt && geoWatch != null ? LmeAt : [25, 10], LmeAt && geoWatch != null ? 15 : 2);
     else if (pts.length === 1) Lmap.setView([pts[0].lat, pts[0].lon], 14);
@@ -2906,6 +2913,7 @@ function renderGeo(fit) {
   }
 }
 /* you are here: tracked only while Places is open */
+let LmeAccM = 0, Lmarkers = new Map(), geoOpenNext = null;
 let geoWatch = null, Lme = null, LmeAcc = null, LmeAt = null, LflyToMe = false, LlocBtn = null;
 function startLocate() {
   if (geoWatch != null) return;
@@ -2920,11 +2928,12 @@ function stopLocate() {
 function showMe(p) {
   if (!Lmap || !geoOn) return;
   const ll = [p.coords.latitude, p.coords.longitude], acc = Math.min(p.coords.accuracy || 0, 50000);
-  LmeAt = ll;
+  LmeAt = ll; LmeAccM = acc;
   if (!Lme) {
     LmeAcc = L.circle(ll, { radius: acc, color: '#2f9bff', weight: 1, opacity: .5, fillColor: '#2f9bff', fillOpacity: .1, interactive: false }).addTo(Lmap);
-    Lme = L.marker(ll, { icon: L.divIcon({ className: 'me', iconSize: [0, 0], iconAnchor: [0, 0], html: '<div class="me-dot"></div>' }),
-      interactive: false, keyboard: false, zIndexOffset: -500, title: 'You are here' }).addTo(Lmap);
+    Lme = L.marker(ll, { icon: L.divIcon({ className: 'me', iconSize: [0, 0], iconAnchor: [0, 0], html: '<div class="me-hit"><div class="me-dot"></div></div>' }),
+      keyboard: false, zIndexOffset: -500, title: 'You are here: tap or hold to share or add a place node' }).addTo(Lmap);
+    holdMe(Lme);
   } else { Lme.setLatLng(ll); LmeAcc.setLatLng(ll).setRadius(acc); }
   Lme.getElement()?.classList.remove('me-stale');
   LlocBtn?.classList.add('on'); LlocBtn?.classList.remove('err');
@@ -2933,6 +2942,52 @@ function showMe(p) {
     if (Lmap._loaded) Lmap.flyTo(ll, Math.max(Lmap.getZoom(), 15), { duration: .8 });
     else Lmap.setView(ll, 15);                            // the map has no view yet: just start there
   }
+}
+/* tap or hold the blue dot: share where you are, or turn it into a place node */
+function holdMe(m) {
+  m.on('click', openMePopup);
+  if (!m.getElement()) { m.once('add', () => holdMe2(m)); return; }    // the map had no view yet
+  holdMe2(m);
+}
+function holdMe2(m) {
+  const el = m.getElement(); let t = 0, sx = 0, sy = 0;
+  const cancel = () => { clearTimeout(t); t = 0; };
+  el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; cancel(); t = setTimeout(() => { t = 0; navigator.vibrate?.(12); openMePopup(); }, 450); });
+  el.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => el.addEventListener(k, cancel));
+  el.addEventListener('contextmenu', e => { e.preventDefault(); openMePopup(); });
+}
+function openMePopup() {
+  if (!Lmap || !LmeAt) return;
+  const [lat, lon] = LmeAt, live = geoWatch != null;
+  const acc = LmeAccM ? ` <small>± ${LmeAccM < 1000 ? Math.round(LmeAccM) + ' m' : (LmeAccM / 1000).toFixed(1) + ' km'}</small>` : '';
+  L.popup({ className: 'gm-pop', maxWidth: 270, autoPanPadding: [30, 30], offset: [0, -12] }).setLatLng(LmeAt)
+    .setContent(`<div class="gp"><div class="gp-t">${live ? 'You are here' : 'Last known location'}</div>` +
+      `<div class="gp-p">📍 ${lat.toFixed(5)}, ${lon.toFixed(5)}${acc}</div>` +
+      `<div class="gp-a"><button data-gme="share">share my location</button><button data-gme="add">add place node</button><button data-gme="maps">open in maps</button></div></div>`)
+    .openOn(Lmap);
+}
+function meMapsUrl() { const [lat, lon] = LmeAt; return mapsUrl({ lat, lon, place: 'My location' }); }
+async function shareMyLocation() {
+  const [lat, lon] = LmeAt, url = meMapsUrl(), text = `My location: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+  if (navigator.share) {                                  // the share sheet: Messages, Mail, WhatsApp, AirDrop…
+    try { await navigator.share({ title: 'My location', text, url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); log('Location link copied'); }
+  catch { window.open(url, '_blank', 'noopener'); }
+}
+function addPlaceNode() {
+  const [lat, lon] = LmeAt;
+  const pid = nodes.has(selectedId) ? selectedId : [...nodes.values()].find(n => n.parent == null)?.id;
+  if (pid == null) return log('Make a node first');
+  const d = new Date();
+  const label = `Place ${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })} ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}`;
+  const id = addNode(pid, null, null, label);              // one undo step: the node and its location together
+  const n = nodes.get(id); n.lat = +lat.toFixed(6); n.lon = +lon.toFixed(6);
+  renderAll(); markDirty();
+  Lmap.closePopup(); geoOpenNext = id; renderGeo(false);
+  log(`Added place node “${label}” under “${short(nodes.get(pid).text)}”. Tap mind map to rename it.`);
 }
 function locError(e) {
   LlocBtn?.classList.remove('on');
@@ -2992,6 +3047,13 @@ async function toggleGeo(force) {
 $('#geoBtn').innerHTML = GLOBE_ICON;
 $('#geoBtn').addEventListener('click', () => toggleGeo());
 $('#geoView').addEventListener('click', e => {
+  const me = e.target.closest('[data-gme]');
+  if (me && LmeAt) {
+    if (me.dataset.gme === 'share') shareMyLocation();
+    else if (me.dataset.gme === 'add') addPlaceNode();
+    else window.open(meMapsUrl(), '_blank', 'noopener');
+    return;
+  }
   const b = e.target.closest('[data-gact]'); if (!b) return;
   const id = +b.dataset.id, n = nodes.get(id); if (!n) return;
   if (b.dataset.gact === 'maps') { window.open(mapsUrl(n), '_blank', 'noopener'); return; }
@@ -3041,6 +3103,8 @@ function moonSvg(frac, size = 18) {
 }
 function showMoon() {
   const m = moonInfo(), el = $('#moon');
+  let off = false; try { off = prefs.moon === false; } catch { /* settings not loaded yet */ }
+  el.hidden = off;
   el.innerHTML = moonSvg(m.frac) + `<span>${m.name} ${Math.round(m.lit * 100)}%</span>`;
   el.style.top = $('#bar').getBoundingClientRect().bottom + 9 + 'px';
 }
@@ -3049,7 +3113,16 @@ showMoon(); setInterval(showMoon, 30 * 60 * 1000); addEventListener('resize', sh
 /* ---------- tomorrow's weather (top-right) ----------
    Forecast from Open-Meteo (free, no key). Where: your location, asked for once and kept for 6 hours;
    if you say no, the newest node with a location. Stored only in this browser, never in the map file. */
-const WX_KEY = 'mindgrid-weather', WX_FAHRENHEIT = /^(en-US|en-LR|my)\b/i.test(navigator.language || '');   // °F where people use it
+const WX_KEY = 'mindgrid-weather-c';       // forecasts are always fetched in °C and converted for display
+function syncWxButtons() {
+  const f = prefs.temp === 'F';
+  const t = $('#tempBtn'); t.textContent = f ? '°F' : '°C';
+  t.title = f ? 'Weather in Fahrenheit (tap for Celsius)' : 'Weather in Celsius (tap for Fahrenheit)'; t.setAttribute('aria-label', t.title);
+  $('#wxBtn').classList.toggle('on', prefs.weather !== false);
+  $('#moonBtn').classList.toggle('on', prefs.moon !== false);
+  showMoon();
+  const cb = $('#wxOn'); if (cb) cb.checked = prefs.weather !== false;
+}
 let wxBusy = false;
 function wxIcon(code, size = 18) {
   const sun = '<circle cx="9" cy="9" r="3.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4M12.7 12.7l1.4 1.4M3.9 14.1l1.4-1.4M12.7 5.3l1.4-1.4"/>';
@@ -3082,7 +3155,7 @@ function wxTomorrow(d) {
 function showWeather() {
   const el = $('#wx'), c = wxLoad(), w = prefs.weather !== false ? wxTomorrow(c.data) : null;
   if (!w || w.hi == null) { el.classList.remove('on'); el.innerHTML = ''; return; }
-  const deg = v => Math.round(v) + '°';
+  const deg = v => Math.round(prefs.temp === 'F' ? v * 9 / 5 + 32 : v) + '°';
   // phones get the short form, so it never runs into the moon
   el.innerHTML = `<span class="wl">tomorrow</span><span class="ws">tmrw</span>${wxIcon(w.code)}` +
     `<span class="wl">${deg(w.hi)} / ${deg(w.lo)}${w.rain != null ? ` · ${w.rain}% rain` : ''}</span>` +
@@ -3118,8 +3191,7 @@ async function updateWeather(force) {
     const at = await wxWhere(cache);
     if (!at) return;
     const u = `https://api.open-meteo.com/v1/forecast?latitude=${at.lat}&longitude=${at.lon}` +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3' +
-      (WX_FAHRENHEIT ? '&temperature_unit=fahrenheit' : '');
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3';
     const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
     wxStore({ lat: at.lat, lon: at.lon, how: at.how, place: at.place || null, posAt: at.fresh ? Date.now() : at.how === 'gps' ? cache.posAt || 0 : 0, at: Date.now(), data });
@@ -3164,7 +3236,11 @@ function toggleMoreMenu(force) {
   m.classList.toggle('show', show); $('#moreBtn').setAttribute('aria-expanded', show ? 'true' : 'false');
 }
 document.addEventListener('pointerdown', e => { if ($('#moreMenu.show') && !e.target.closest('#moreMenu,#moreBtn')) toggleMoreMenu(false); }, true);
-$('#moreMenu').addEventListener('click', e => { const b = e.target.closest('button[data-act]'); if (!b) return; toggleMoreMenu(false); doAct(b.dataset.act, b); });
+$('#moreMenu').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  if (!['moon', 'wx', 'temp'].includes(b.dataset.act)) toggleMoreMenu(false);   // switches keep the menu open
+  doAct(b.dataset.act, b);
+});
 $('#bar').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   if (b.dataset.act === 'more') return toggleMoreMenu();
@@ -3198,6 +3274,9 @@ function doAct(act, b) {
     case 'theme': closePanels('#theme'); $('#theme').classList.toggle('show'); break;
     case 'raincolor': toggleRainPanel(); break;
     case 'about': toggleAbout(true); break;
+    case 'moon': prefs.moon = prefs.moon === false; savePrefs(); syncWxButtons(); showMoon(); showWeather(); break;
+    case 'wx': prefs.weather = prefs.weather === false; savePrefs(); syncWxButtons(); updateWeather(true); break;
+    case 'temp': prefs.temp = prefs.temp === 'F' ? 'C' : 'F'; savePrefs(); syncWxButtons(); showWeather(); break;
     case 'calendar': exportCalendar(); break;
     case 'search': searchOpen() ? closeSearch() : openSearch(); break;
   }
@@ -3209,7 +3288,7 @@ const PRESETS = [
   ['magenta', '#ff2bd6'], ['red', '#ff3b3b'], ['violet', '#a77bff'], ['gold', '#ffe14d']
 ];
 const theme = { g: '#00ff41', hi: '#c8ffd6', mid: '#00b82e', dim: '#0a5c1c', rgb: '0,255,65' };
-const prefs = { color: '#00ff41', rain: 32, tint: 0, mode: 'night', latest: true, rainColor: null, view: 'map', fadeOld: true, weather: true };
+const prefs = { color: '#00ff41', rain: 32, tint: 0, mode: 'night', latest: true, rainColor: null, view: 'map', fadeOld: true, weather: true, temp: 'C', moon: true };
 const hexToRgb = h => { const v = parseInt(h.slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; };
 const toHex = a => '#' + a.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -3258,7 +3337,7 @@ function applyTheme() {
   $('#rain').style.opacity = (prefs.rain / 100) * (day ? .55 : 1);
   $('#boot').style.background = bg; $('#boot').style.color = p.g;
   $('#customColor').value = prefs.color;
-  $('#rainLevel').value = prefs.rain; $('#bgTint').value = prefs.tint; $('#latestOn').checked = prefs.latest !== false; $('#fadeOn').checked = prefs.fadeOld !== false; $('#wxOn').checked = prefs.weather !== false;
+  $('#rainLevel').value = prefs.rain; $('#bgTint').value = prefs.tint; $('#latestOn').checked = prefs.latest !== false; $('#fadeOn').checked = prefs.fadeOld !== false; $('#wxOn').checked = prefs.weather !== false; syncWxButtons();
   document.querySelectorAll('#swatches .sw').forEach(b => b.classList.toggle('on', b.dataset.color === prefs.color));
   document.querySelectorAll('.seg [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === prefs.mode));
   $('#modeBtn').textContent = day ? '☾ night' : '☀ day';
@@ -3313,6 +3392,8 @@ function loadThemeFrom(json) {
   if (typeof t.latest === 'boolean') prefs.latest = t.latest;
   if (typeof t.fadeOld === 'boolean') prefs.fadeOld = t.fadeOld;
   if (typeof t.weather === 'boolean') prefs.weather = t.weather;
+  if (t.temp === 'C' || t.temp === 'F') prefs.temp = t.temp;
+  if (typeof t.moon === 'boolean') prefs.moon = t.moon;
   if (t.view === 'orbit' || t.view === 'map') prefs.view = t.view;
   prefs.rainColor = /^#[0-9a-f]{6}$/i.test(t.rainColor || '') ? t.rainColor.toLowerCase() : null;
   applyTheme(); savePrefs(false);
@@ -3342,7 +3423,7 @@ $('#rainCustom').addEventListener('change', () => savePrefs());
 $('#rainLevel2').addEventListener('input', e => { prefs.rain = +e.target.value; applyTheme(); savePrefs(); });
 $('#rainDone').addEventListener('click', () => toggleRainPanel(false));
 $('#latestOn').addEventListener('change', e => { prefs.latest = e.target.checked; savePrefs(); renderAll(); });
-$('#wxOn').addEventListener('change', e => { prefs.weather = e.target.checked; savePrefs(); updateWeather(true); });
+$('#wxOn').addEventListener('change', e => { prefs.weather = e.target.checked; savePrefs(); syncWxButtons(); updateWeather(true); });
 $('#fadeOn').addEventListener('change', e => { prefs.fadeOld = e.target.checked; savePrefs(); renderAll(); if (orbitOn) orbitBuild(); });
 $('#bgTint').addEventListener('input', e => { prefs.tint = +e.target.value; applyTheme(); savePrefs(); });
 applyTheme();

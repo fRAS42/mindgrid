@@ -4,9 +4,9 @@ A mind mapping app in a single HTML file, styled like a green-on-black hacker te
 
 **Open the app:** https://fras42.github.io/mindgrid/mindgrid.html
 
-**Current version:** 7.11
+**Current version:** 7.13
 
-![new in 7.11](https://img.shields.io/badge/new_in-7.11-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
+![new in 7.13](https://img.shields.io/badge/new_in-7.13-00ff41?labelColor=000000) Features in $\color{#00FF41}\textsf{matrix green}$ are new in this version.
 
 No install, no account, no server. Everything runs in your browser.
 
@@ -14,7 +14,9 @@ No install, no account, no server. Everything runs in your browser.
 
 ## Features
 
-- $\color{#00FF41}\textsf{Tomorrow's weather, quietly in the top-right corner of the map}$ ![new in 7.11](https://img.shields.io/badge/new_in-7.11-00ff41?labelColor=000000)
+- $\color{#00FF41}\textsf{Tap or hold your blue location dot in Places to share where you are, or to add it as a place node}$ ![new in 7.13](https://img.shields.io/badge/new_in-7.13-00ff41?labelColor=000000)
+- Switch the moon and the weather on or off in the ⋯ menu, and pick °C or °F there
+- Tomorrow's weather, quietly in the top-right corner of the map
 - Its own app icon: a glowing green mind map on black, for the Home Screen and browser tabs
 - Places map shows where you are: a glowing blue dot, and a ◎ button to fly there
 - The hold menu shows everything in one list, no More… to tap
@@ -115,6 +117,7 @@ The app needs an internet connection when it starts, to load the SQLite engine (
 | Tap the orbit button (bottom right, next to the magnifier) | Switch between the map and the orbit view |
 | Tap the pin button (dock) | Places: every located node on a world map |
 | Tap ◎ in Places | Fly to where you are now |
+| $\color{#00FF41}\textsf{Tap or hold the blue dot in Places}$ | $\color{#00FF41}\textsf{Share my location, add a place node, open in maps}$ |
 | Tap the table button (bottom right, next to the magnifier) | Switch to the table view; tap it again to go back to the map |
 | Tap the sun / moon button (bottom right) | Switch between the night and day theme |
 | Tap the magnifier (bottom right or toolbar) | Open search |
@@ -183,6 +186,12 @@ Tap the pin button in the dock to open Places: a world map (Leaflet with OpenStr
 
 Your own location shows as a glowing blue dot with a light circle for how accurate it is. Safari asks once for permission. The ◎ button under + and − flies the map to you; if no node has a location yet, the map starts where you are. Your location is only followed while Places is open, it is never saved in the map file, and when you close Places the dot turns grey. If you said no, ◎ is dimmed; you can allow it again in Settings › Privacy › Location Services › Safari Websites.
 
+$\color{#00FF41}\textsf{Tap or hold the blue dot for a small menu:}$
+
+- $\color{#00FF41}\textsf{share my location: opens the iPhone share sheet (Messages, WhatsApp, Mail, AirDrop…) with your coordinates and a Maps link. Where there is no share sheet, the link is copied.}$
+- $\color{#00FF41}\textsf{add place node: adds a node with your current location under the selected node (or the central idea), named with the date and time, for example Place 12 Dec 17:47. Its marker appears and opens right away; tap mind map there to rename it. One undo removes it again.}$
+- $\color{#00FF41}\textsf{open in maps: shows your location in Apple Maps (Google Maps on other devices).}$
+
 A geotagged node shows a small pin on its bottom-left corner on the map and on its planet in orbit view, a 📍 line in the table, a 📍 pill in orbit view, and its place name in the node menu. Changing a location counts as an update and can be undone.
 
 ### Calendar
@@ -215,17 +224,18 @@ A branch where nothing was updated for a while fades back, so the parts of your 
 
 ### Weather for tomorrow
 
-$\color{#00FF41}\textsf{The top-right corner of the map shows tomorrow's forecast: a small weather drawing, the high and low temperature and the chance of rain, for example tomorrow 8° / 1° · 40\% rain. On a phone it is shorter: tmrw 8°/1° · 40\%. Like the moon it is dim, taps pass through it, and it hides in orbit, table and places views.}$
+The top-right corner of the map shows tomorrow's forecast: a small weather drawing, the high and low temperature and the chance of rain, for example tomorrow 8° / 1° · 40% rain. On a phone it is shorter: tmrw 8°/1° · 40%. Like the moon it is dim, taps pass through it, and it hides in orbit, table and places views.
 
-- $\color{#00FF41}\textsf{Where: your current location. Safari asks for permission the first time. The position is reused for 6 hours, and the forecast is refreshed every hour.}$
-- $\color{#00FF41}\textsf{If you say no, it uses the newest node that has a location. With neither, nothing is shown.}$
-- $\color{#00FF41}\textsf{°C, or °F when your iPhone or browser is set to US English.}$
-- $\color{#00FF41}\textsf{Privacy: only your position rounded to about 1 km is sent to Open-Meteo (free, no account). It is kept in this browser only, never in your map file. Switch it off in colors: Weather for tomorrow.}$
-- $\color{#00FF41}\textsf{Needs an internet connection; offline it keeps showing the last forecast while that is still for tomorrow.}$
+- Where: your current location. Safari asks for permission the first time. The position is reused for 6 hours, and the forecast is refreshed every hour.
+- If you say no, it uses the newest node that has a location. With neither, nothing is shown.
+- Celsius by default. Tap °C in the ⋯ menu (moon & weather) to switch to °F and back; the choice is saved with your other settings.
+- Privacy: only your position rounded to about 1 km is sent to Open-Meteo (free, no account). It is kept in this browser only, never in your map file.
+- Switch it on or off in the ⋯ menu: moon & weather › weather (lit when on, like radar). The checkbox in colors does the same.
+- Needs an internet connection; offline it keeps showing the last forecast while that is still for tomorrow.
 
 ### Moon phase
 
-The top-left corner of the map shows today's moon: a small drawing of its phase and a label such as waning gibbous 76%. It is dim on purpose, taps pass straight through it to the map, it updates by itself, and it hides in orbit, table and places views. The phase is calculated in the app (no internet needed) and is drawn as seen from the northern hemisphere.
+The top-left corner of the map shows today's moon: a small drawing of its phase and a label such as waning gibbous 76%. It is dim on purpose, taps pass straight through it to the map, it updates by itself, and it hides in orbit, table and places views. Switch it on or off in the ⋯ menu: moon & weather › moon. The phase is calculated in the app (no internet needed) and is drawn as seen from the northern hemisphere.
 
 ### Priority
 
@@ -350,6 +360,7 @@ The ⋯ menu
 | node | + sibling, edit, fold, delete, narrower, wider |
 | layout & view | tidy, zoom to node, zoom +, zoom −, radar |
 | look | ☀ day / ☾ night, colors, rain, rain color |
+| moon & weather | moon, weather (on/off, like radar), °C / °F |
 | | about MINDGRID |
 
 Search, the orbit, places and table views, day/night and ? are in the dock at the bottom.
@@ -453,7 +464,9 @@ The matrix-green highlight is not stored on the node itself. The app picks the n
 
 | Version | Changes |
 |---|---|
-| $\color{#00FF41}\textsf{7.11}$ | $\color{#00FF41}\textsf{Tomorrow's weather in the top-right corner (Open-Meteo); Places map starts at your location without an error when no node has one}$ |
+| $\color{#00FF41}\textsf{7.13}$ | $\color{#00FF41}\textsf{Tap or hold your location dot in Places: share my location, add place node, open in maps}$ |
+| 7.12 | ⋯ menu: moon and weather on/off switches and a °C / °F toggle (Celsius by default) |
+| 7.11 | Tomorrow's weather in the top-right corner (Open-Meteo); Places map starts at your location without an error when no node has one |
 | 7.10 | App icon for the Home Screen and browser tabs (built into the file) |
 | 7.9 | Hold menu shows everything in one list (no More…); Places map shows your current location with a ◎ button |
 | 7.8 | Moon phase in the top-left corner of the map |
@@ -538,7 +551,7 @@ Speed on big maps (6.8):
 
 
 - Leaflet 1.9.4 (loaded on demand) with OpenStreetMap map tiles for the Places view
-- $\color{#00FF41}\textsf{Weather data by Open-Meteo.com (CC BY 4.0)}$: [open-meteo.com](https://open-meteo.com/)
+- Weather data by Open-Meteo.com (CC BY 4.0): [open-meteo.com](https://open-meteo.com/)
 
 - One self-contained HTML file with plain JavaScript and no build step
 - [sql.js](https://github.com/sql-js/sql.js) (SQLite compiled to WebAssembly) for the database
